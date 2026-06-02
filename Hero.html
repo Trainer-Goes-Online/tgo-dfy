@@ -1,0 +1,2028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Day Done-For-You Leads Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Warm, paper-like near-white background */
+    --bg: #F7F4EE;
+    /* A barely-there contrasting tone for the alternating section rhythm */
+    --bg-soft: #EEE9DE;
+    /* Deep near-black with a faint warm cast */
+    --ink: #18171A;
+    /* Soft muted dark tone for the subheading */
+    --ink-muted: #5B5862;
+    /* Hairline color for the eyebrow rule */
+    --hairline: #C9C3B6;
+    /* Brand accent pulled from the logo orange, kept at the saturated brand
+       value but used sparingly so it reads as confident rather than loud. */
+    --accent: #E26321;
+    /* Deeper burnt-orange for hover states and the eyebrow pill text. */
+    --accent-deep: #A8410C;
+
+    /* Type system. Three families, each with a defined job:
+       • Archivo Black — display. Single weight (400), inherently very heavy.
+         Used for every section heading, headline, big number, name label.
+       • Geist Mono — accents. Labels, eyebrows, technical / emphasis spans.
+         Brings a deliberate “spec sheet” voice without competing with display.
+       • Inter — body. Running copy and small labels. */
+    --font-display: "Archivo Black", "Söhne Breit", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: "Geist Mono", "IBM Plex Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    --font-body: "Inter", "Söhne", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    --col: 760px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  /* Display-type: every headline, section title, large number, name label
+     uses Archivo Black. Single weight (400) is inherently very heavy, so we
+     force weight 400 to override the per-class 500/700 values that were
+     written against earlier variable fonts. */
+  h1, h2, h3,
+  .headline,
+  .offer-heading,
+  .section-heading,
+  .wtf-heading,
+  .why-number, .why-label,
+  .deliv-label,
+  .refund-number,
+  .case-result, .case-number,
+  .stat-value, .stat-headline,
+  .creator-name, .range-name,
+  .step-title,
+  .founder-name,
+  .faq-question {
+    font-family: var(--font-display) !important;
+    font-weight: 400 !important;
+    font-optical-sizing: auto;
+  }
+
+  /* Accent type: eyebrows + .em emphasis spans use Geist Mono so they read
+     as deliberate “tagged” callouts against the body sans. Slight letter
+     spacing keeps the mono open at small sizes. */
+  .eyebrow,
+  .offer-eyebrow,
+  .section-eyebrow,
+  .sub .em,
+  .wtf-body .em,
+  .section-body .em {
+    font-family: var(--font-mono);
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  .hero-stack {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: clamp(32px, 5.5vw, 64px) 24px clamp(72px, 9vw, 120px);
+    overflow: hidden;
+    /* Spotlight stage. Three stacked radial blooms create the sense of warm
+       theatrical light pouring down from above and a softer kicker glow
+       behind the offer card. The base colour is a near-black with a touch
+       of warmth so the orange transitions feel continuous. */
+    background:
+      radial-gradient(ellipse 110% 75% at 50% -8%,
+        rgba(226, 99, 33, 0.34) 0%,
+        rgba(226, 99, 33, 0.12) 24%,
+        rgba(226, 99, 33, 0) 55%),
+      radial-gradient(ellipse 70% 40% at 50% 38%,
+        rgba(255, 196, 130, 0.07) 0%,
+        rgba(255, 196, 130, 0) 70%),
+      radial-gradient(ellipse 90% 50% at 50% 96%,
+        rgba(226, 99, 33, 0.10) 0%,
+        rgba(226, 99, 33, 0) 65%),
+      #0A0908;
+    /* Local re-theme so existing classes inside the hero follow the dark
+       stage tones without needing per-element overrides. */
+    --ink: #F5F1E6;
+    --ink-muted: #B4ADA1;
+    --hairline: rgba(255, 255, 255, 0.14);
+    color: var(--ink);
+  }
+
+  /* ── Logo ─────────────────────────────────────────── */
+  /* The supplied PNG has an opaque white background. mix-blend-mode: multiply
+     erases that white against the warm page so only the orange + black marks
+     remain — keeps the composition airy and the logo grounded on the paper. */
+  .tgo-mark {
+    width: clamp(40px, 4.4vw, 56px);
+    height: auto;
+    display: block;
+    margin: 0 auto -14px;
+    filter: invert(1) hue-rotate(180deg);
+  }
+  .logo {
+    width: clamp(200px, 24vw, 280px);
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    filter: invert(1) hue-rotate(180deg);
+  }
+
+  /* ── Hero ─────────────────────────────────────────── */
+  .hero {
+    width: 100%;
+    max-width: var(--col);
+    margin: 0 auto;
+    text-align: center;
+    padding-top: clamp(8px, 1.2vw, 14px);
+  }
+
+  /* ── Eyebrow ──────────────────────────────────────── */
+  .eyebrow {
+    display: inline-block;
+    background: rgba(226, 99, 33, 0.10);
+    color: #F3A879;
+    border: 1px solid rgba(243, 168, 121, 0.40);
+    font-size: 12.5px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    padding: 9px 16px 10px;
+    border-radius: 999px;
+    margin: 0 0 clamp(6px, 0.8vw, 10px);
+  }
+
+  /* ── Headline ─────────────────────────────────────── */
+  .headline {
+    font-weight: 500;
+    font-size: clamp(26px, 3.4vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin: 0 auto;
+    max-width: 32ch;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .headline .em {
+    /* The text is always solid accent orange. A pale-gold highlight band\n       rides ON TOP of that fill, sweeping left-to-right, then resting\n       off-canvas before the next pass. Because background-color sits under\n       the gradient (both clipped to the text), the letters never vanish. */
+    color: var(--accent);
+    background-color: var(--accent);
+    background-image: linear-gradient(
+      100deg,
+      rgba(255, 220, 180, 0) 0%,
+      rgba(255, 220, 180, 0) 42%,
+      rgba(255, 230, 200, 0.55) 48%,
+      rgba(255, 244, 224, 0.95) 50%,
+      rgba(255, 230, 200, 0.55) 52%,
+      rgba(255, 220, 180, 0) 58%,
+      rgba(255, 220, 180, 0) 100%
+    );
+    background-size: 220% 100%;
+    background-repeat: no-repeat;
+    background-position: -120% center;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: heroEmShimmer 5.2s ease-in-out infinite;
+  }
+  @keyframes heroEmShimmer {
+    /* Long rest off-left, fast sweep across, long rest off-right, repeat. */
+    0%, 25%   { background-position: -120% center; }
+    55%, 100% { background-position: 220% center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .headline .em {
+      animation: none;
+      background-image: none;
+      -webkit-text-fill-color: var(--accent);
+    }
+  }
+
+  /* ── Subheading ───────────────────────────────────── */
+  .sub {
+    font-weight: 400;
+    font-size: clamp(17px, 1.7vw, 21px);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: #D6D1C5;
+    max-width: 62ch;
+    margin: clamp(22px, 2.6vw, 32px) auto 0;
+    text-wrap: balance;
+  }
+
+  /* A single editorial flourish: pull the opening rhetorical phrase forward
+     in tone (slightly darker, medium weight) so the subheading reads as a
+     calm aside with a quiet entry, not a second headline. */
+  .sub .lede {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  /* ── VSL Video block ─────────────────────────── */
+  .vsl-wrap {
+    width: 100%;
+    max-width: 880px;
+    margin: clamp(48px, 6vw, 80px) auto 0;
+  }
+
+  .vsl {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    background: #16151A;
+    cursor: pointer;
+  }
+
+  .vsl-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Subtle vignette so the play button sits comfortably on any photo */
+  .vsl::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(closest-side at 50% 50%, rgba(0,0,0,0.22), rgba(0,0,0,0) 70%);
+    pointer-events: none;
+  }
+
+  .vsl-play {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(64px, 7vw, 84px);
+    height: clamp(64px, 7vw, 84px);
+    border-radius: 50%;
+    background: rgba(24, 23, 26, 0.92);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    cursor: pointer;
+    font: inherit;
+    transition: transform .25s ease, background .25s ease;
+    z-index: 1;
+  }
+  .vsl:hover .vsl-play {
+    transform: translate(-50%, -50%) scale(1.04);
+    background: var(--accent-deep);
+  }
+  .vsl-play svg {
+    width: 26px;
+    height: 26px;
+    margin-left: 4px;
+  }
+
+  .vsl-caption {
+    max-width: var(--col);
+    margin: clamp(18px, 2vw, 24px) auto 0;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: clamp(13.5px, 1.05vw, 15px);
+    line-height: 1.6;
+  }
+  .vsl-caption .lede {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .vsl-caption .row {
+    display: block;
+  }
+
+  /* ── Offer card ────────────────────────────────── */
+  /* Editorial, two-section card: a quiet header band sets context, then a
+     numbered list with hairline dividers reads like a contract sheet rather
+     than a generic checkmark stack. Subtle warm shadow lifts it off the
+     paper without breaking the page's calm. */
+  /* The offer card sits inside the dark hero stack but renders on a cream
+     surface — we reset the local ink tokens so its text returns to dark. */
+  .offer {
+    --ink: #18171A;
+    --ink-muted: #5B5862;
+    color: var(--ink);
+    width: 100%;
+    max-width: 720px;
+    margin: clamp(48px, 6vw, 80px) auto 0;
+    border: 1px solid #DCD3BF;
+    background: #FBF9F3;
+    border-radius: 20px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.6) inset,
+      0 24px 48px -28px rgba(91, 65, 24, 0.18),
+      0 2px 6px -2px rgba(91, 65, 24, 0.08);
+  }
+  .offer-header {
+    padding: clamp(30px, 3.6vw, 44px) clamp(28px, 4vw, 56px) clamp(24px, 2.8vw, 32px);
+    text-align: center;
+    border-bottom: 1px solid var(--hairline);
+    background:
+      radial-gradient(120% 140% at 50% 0%,
+        rgba(226, 99, 33, 0.05) 0%,
+        rgba(226, 99, 33, 0) 60%),
+      #FBF9F3;
+  }
+  .offer-eyebrow {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin: 0 0 clamp(10px, 1.2vw, 14px);
+  }
+  .offer-heading {
+    margin: 0;
+    text-align: center;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+  }
+  .offer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .offer-item {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: clamp(14px, 1.6vw, 20px);
+    padding: clamp(18px, 2.1vw, 24px) clamp(28px, 4vw, 56px);
+    font-size: clamp(16px, 1.5vw, 18.5px);
+    line-height: 1.45;
+    color: var(--ink);
+    text-align: left;
+    border-bottom: 1px solid rgba(201, 195, 182, 0.55);
+  }
+  .offer-item:last-child {
+    border-bottom: none;
+  }
+  .offer-num {
+    font-size: clamp(12px, 1vw, 13.5px);
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+    font-feature-settings: "tnum";
+    min-width: 2ch;
+  }
+  .check {
+    flex: 0 0 auto;
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+  }
+  @media (max-width: 560px) {
+    .offer-item {
+      grid-template-columns: auto 1fr;
+    }
+    .offer-num {
+      display: none;
+    }
+  }
+
+  /* ── CTA ───────────────────────────────────────── */
+  .cta-wrap {
+    text-align: center;
+    margin-top: clamp(36px, 4.5vw, 56px);
+  }
+  .cta {
+    display: inline-block;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: clamp(15px, 1.3vw, 17px);
+    font-weight: 500;
+    letter-spacing: 0;
+    padding: 16px 28px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .25s ease;
+    text-decoration: none;
+  }
+  .cta:hover {
+    background: var(--accent-deep);
+  }
+  .cta-microline {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ── Trust strip ───────────────────────────────── */
+  .trust {
+    width: 100%;
+    max-width: 880px;
+    margin: clamp(44px, 5.5vw, 72px) auto 0;
+    padding: clamp(24px, 3vw, 36px) 8px clamp(28px, 3.6vw, 48px);
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--ink-muted);
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .trust-item svg {
+    flex: 0 0 auto;
+    color: var(--accent);
+    width: 18px;
+    height: 18px;
+  }
+
+  @media (max-width: 720px) {
+    .trust {
+      grid-template-columns: 1fr;
+      gap: 14px;
+      max-width: 480px;
+    }
+    .trust-item {
+      justify-content: flex-start;
+    }
+  }
+
+  /* ============================================================
+     SECTIONS — alternating rhythm beneath the hero
+     ============================================================ */
+  .section {
+    width: 100%;
+    padding: clamp(72px, 8.5vw, 120px) 24px;
+  }
+  .section--light { background: var(--bg); }
+  .section--soft  { background: var(--bg-soft); }
+
+  /* Dark sections: re-theme local CSS vars so the existing card and text
+     styles invert automatically. The cream paper colour becomes ink, hairlines
+     become soft white at low opacity, and the accent orange stays exactly
+     where it is so the funnel’s visual signature carries through. */
+  .section--dark {
+    background: #141318;
+    color: #F2EEE3;
+    --ink: #F4F0E5;
+    --ink-muted: #B4ADA1;
+    --hairline: rgba(255, 255, 255, 0.14);
+  }
+  /* Body-copy paragraphs use literal hex values, not vars, so we override
+     them explicitly. Keep the warmth — these are slightly desaturated cream
+     tones, not flat grey. */
+  .section--dark .section-body,
+  .section--dark .founder-body,
+  .section--dark .founder-body p,
+  .section--dark .section-body p {
+    color: #D6D1C5;
+  }
+  .section--dark .section-eyebrow {
+    color: #F3A879;
+  }
+  /* The refund panel is the centrepiece of the cost section. We deliberately
+     keep its background cream so the big orange "100%" reads on the warmest
+     possible surface against the dark page. */
+  .section--dark .refund-panel {
+    background: #FBF9F3;
+    border-color: #DCD3BF;
+  }
+  .section--dark .refund-panel .refund-text,
+  .section--dark .refund-panel .refund-text strong {
+    color: #18171A;
+  }
+  /* Founder Instagram chip sits over a photo, so its contrast is fine, but
+     its hover state should resolve to a warm-dark fill rather than cream. */
+  .section--dark .founder-ig:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .section-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    display: block;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: var(--accent-deep);
+    text-transform: lowercase;
+    margin: 0 0 clamp(14px, 1.6vw, 20px);
+    font-weight: 500;
+  }
+
+  .section-heading {
+    font-size: clamp(28px, 3.6vw, 42px);
+    font-weight: 500;
+    line-height: 1.28;
+    letter-spacing: -0.018em;
+    margin: 0 auto;
+    color: var(--ink);
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+
+  /* ── WTF composite headline (Section 2 only) ─────────────
+     Photo-as-word treatment: the WTF graphic stands in for the
+     opening word of the question, with the rest of the sentence
+     reading inline beside it. */
+  .wtf-headline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(18px, 2.8vw, 40px);
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .wtf-mark {
+    width: clamp(160px, 22vw, 280px);
+    height: auto;
+    display: block;
+    flex: 0 0 auto;
+    mix-blend-mode: multiply;
+  }
+  .wtf-heading {
+    margin: 0 0 clamp(20px, 2.6vw, 38px);
+    font-size: clamp(30px, 4.6vw, 56px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-align: left;
+    max-width: 18ch;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  @media (max-width: 640px) {
+    .wtf-heading { text-align: center; max-width: 18ch; }
+  }
+
+  /* Body treatment for Section 2 — a touch larger, centered,
+     with selective bolded phrases (medium weight) as visual
+     accents on top of the existing orange .em emphasis. */
+  .wtf-body {
+    text-align: center;
+    max-width: 60ch;
+    margin: clamp(36px, 4vw, 56px) auto 0;
+    font-size: clamp(17.5px, 1.5vw, 21px);
+    line-height: 1.55;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  .wtf-body p {
+    margin: 0 0 1.1em;
+  }
+  .wtf-body p:last-child {
+    margin-bottom: 0;
+  }
+  .wtf-body strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .wtf-body .em {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .section-intro {
+    font-size: clamp(15.5px, 1.25vw, 17.5px);
+    color: var(--ink-muted);
+    margin: clamp(18px, 2vw, 24px) auto 0;
+    max-width: 80ch;
+    line-height: 1.55;
+    text-wrap: balance;
+  }
+
+  .section-body {
+    margin: clamp(32px, 3.8vw, 52px) auto 0;
+    max-width: 60ch;
+    text-align: left;
+    font-size: clamp(17px, 1.4vw, 19px);
+    line-height: 1.7;
+    color: #2A282E;
+  }
+  .section-body p {
+    margin: 0 0 1.15em;
+    text-wrap: pretty;
+  }
+  .section-body p:last-child {
+    margin-bottom: 0;
+  }
+  .section-body .em {
+    color: var(--accent);
+  }
+
+  /* Section 3 headline graphic — the supplied image is the visual
+     anchor. Multiply-blend so the asset’s white background drops
+     against our soft paper tone. */
+  .problem-graphic {
+    display: block;
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    margin: 0 auto clamp(8px, 1.5vw, 20px);
+    mix-blend-mode: multiply;
+  }
+
+  /* ── Why-this-works cards ──────────────────── */
+  .why-grid {
+    margin: clamp(44px, 5vw, 64px) auto 0;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2vw, 28px);
+    text-align: left;
+  }
+  .why-card {
+    border: 1px solid var(--hairline);
+    background: #FBF9F3;
+    border-radius: 18px;
+    padding: clamp(28px, 2.8vw, 40px);
+    display: flex;
+    flex-direction: column;
+  }
+  .why-number {
+    font-size: clamp(40px, 4.4vw, 56px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 0.95;
+    margin: 0 0 clamp(22px, 2.6vw, 32px);
+    font-feature-settings: "ss01", "tnum";
+  }
+  .why-label {
+    font-size: clamp(17.5px, 1.5vw, 20px);
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 clamp(10px, 1.2vw, 14px);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .why-body {
+    font-size: clamp(15px, 1.15vw, 16.5px);
+    line-height: 1.6;
+    color: #3A3741;
+    margin: 0;
+  }
+
+  @media (max-width: 880px) {
+    .why-grid {
+      grid-template-columns: 1fr;
+      max-width: 560px;
+    }
+  }
+
+  /* ============================================================
+     SECTION 5 — What you get : 4 deliverable cards
+     ============================================================ */
+  .deliv-grid {
+    margin: clamp(40px, 5vw, 64px) auto 0;
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 1.6vw, 22px);
+    text-align: left;
+  }
+  .deliv-card {
+    border: 1px solid var(--hairline);
+    background: #FBF9F3;
+    border-radius: 16px;
+    padding: clamp(22px, 2.4vw, 30px);
+    display: flex;
+    flex-direction: column;
+  }
+  .deliv-icon {
+    width: 26px;
+    height: 26px;
+    color: var(--accent);
+    margin-bottom: clamp(22px, 2.5vw, 30px);
+  }
+  .deliv-label {
+    font-size: clamp(15.5px, 1.25vw, 17.5px);
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 10px;
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+  }
+  .deliv-text {
+    font-size: clamp(14px, 1.05vw, 15.5px);
+    line-height: 1.55;
+    color: #3A3741;
+    margin: 0;
+  }
+  .section-closing {
+    margin: clamp(40px, 4.5vw, 56px) auto 0;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: clamp(14.5px, 1.15vw, 16px);
+    max-width: 56ch;
+    line-height: 1.55;
+  }
+  @media (max-width: 980px) {
+    .deliv-grid { grid-template-columns: repeat(2, 1fr); max-width: 640px; }
+  }
+  @media (max-width: 540px) {
+    .deliv-grid { grid-template-columns: 1fr; max-width: 380px; }
+  }
+
+  /* ============================================================
+     SECTION 6 — Cost + refund panel
+     ============================================================ */
+  .refund-panel {
+    margin: clamp(40px, 5vw, 64px) auto;
+    max-width: 760px;
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    border-radius: 22px;
+    padding: clamp(28px, 3.4vw, 44px) clamp(28px, 3.6vw, 48px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(24px, 3vw, 40px);
+    align-items: center;
+    text-align: left;
+  }
+  .refund-number {
+    font-size: clamp(72px, 9vw, 116px);
+    font-weight: 500;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+    line-height: 0.88;
+    font-feature-settings: "ss01", "tnum";
+    white-space: nowrap;
+  }
+  .refund-text {
+    font-size: clamp(16.5px, 1.35vw, 18.5px);
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0;
+  }
+  .refund-text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  @media (max-width: 640px) {
+    .refund-panel { grid-template-columns: 1fr; text-align: center; gap: 12px; }
+  }
+
+  /* ============================================================
+     SECTION 7 — Proof : case study cards + testimonial
+     ============================================================ */
+  .case-grid {
+    margin: clamp(40px, 5vw, 64px) auto 0;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(18px, 2vw, 28px);
+    text-align: left;
+  }
+  .case-card {
+    border: 1px solid var(--hairline);
+    background: #FBF9F3;
+    border-radius: 18px;
+    padding: clamp(28px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+  }
+  .case-number {
+    font-size: clamp(48px, 6vw, 72px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 0.95;
+    margin: 0;
+    font-feature-settings: "ss01", "tnum";
+  }
+  .case-unit {
+    font-size: clamp(12.5px, 1vw, 14px);
+    font-weight: 500;
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
+    text-transform: lowercase;
+    margin: 6px 0 clamp(20px, 2.2vw, 28px);
+  }
+  .case-result {
+    font-size: clamp(15px, 1.2vw, 16.5px);
+    line-height: 1.55;
+    color: var(--ink);
+    margin: 0 0 clamp(16px, 1.8vw, 22px);
+  }
+  .case-client {
+    margin-top: auto;
+    padding-top: clamp(16px, 1.8vw, 22px);
+    border-top: 1px solid var(--hairline);
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+  .case-client strong { color: var(--ink); font-weight: 500; }
+  @media (max-width: 880px) {
+    .case-grid { grid-template-columns: 1fr; max-width: 520px; }
+  }
+  .testimonial {
+    margin: clamp(56px, 6.5vw, 80px) auto 0;
+    max-width: 720px;
+    text-align: center;
+  }
+  .testimonial-quote {
+    font-size: clamp(19px, 1.85vw, 24px);
+    line-height: 1.45;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .testimonial-attr {
+    margin: clamp(16px, 1.8vw, 22px) 0 0;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ============================================================
+     SECTION 8 — For you / not for you
+     ============================================================ */
+  .fits {
+    margin: clamp(40px, 5vw, 64px) auto 0;
+    max-width: 1000px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 2.8vw, 40px);
+    text-align: left;
+    align-items: start;
+  }
+  .fits-block-title {
+    font-size: clamp(13px, 1.05vw, 14.5px);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    margin: 0 0 clamp(18px, 2vw, 24px);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .fits-block-title .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .fits-yes .fits-block-title { color: var(--accent-deep); }
+  .fits-yes .fits-block-title .dot { background: var(--accent); }
+  .fits-no  .fits-block-title { color: var(--ink-muted); }
+  .fits-no  .fits-block-title .dot { background: var(--ink-muted); opacity: 0.45; }
+  .fits-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 1.2vw, 14px);
+  }
+  .fits-item {
+    border-radius: 14px;
+    padding: clamp(16px, 1.8vw, 22px) clamp(18px, 2vw, 24px);
+    font-size: clamp(15px, 1.18vw, 16.5px);
+    line-height: 1.5;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .fits-yes .fits-item {
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .fits-no .fits-item {
+    border: 1px dashed rgba(91, 88, 98, 0.32);
+    background: transparent;
+    color: var(--ink-muted);
+  }
+  .fits-mark {
+    flex: 0 0 auto;
+    width: 20px; height: 20px;
+    margin-top: 2px;
+  }
+  .fits-yes .fits-mark { color: var(--accent); }
+  .fits-no  .fits-mark { color: var(--ink-muted); opacity: 0.6; }
+  .fits-aside {
+    margin: clamp(18px, 2vw, 24px) 0 0;
+    color: var(--ink-muted);
+    font-size: clamp(14px, 1.1vw, 15.5px);
+    line-height: 1.6;
+  }
+  @media (max-width: 760px) {
+    .fits { grid-template-columns: 1fr; max-width: 460px; }
+  }
+
+  /* ============================================================
+     SECTION 8 — Personas (supplied image cards) + "not for you"
+     ============================================================ */
+  .personas {
+    margin: clamp(40px, 5vw, 64px) auto 0;
+    max-width: 1140px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(16px, 1.8vw, 28px);
+    align-items: start;
+  }
+  .persona-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 18px;
+  }
+  @media (max-width: 880px) {
+    .personas {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+      gap: 18px;
+    }
+  }
+
+  .notfit-panel {
+    margin: clamp(48px, 6vw, 80px) auto 0;
+    max-width: 720px;
+    border: 1px solid var(--hairline);
+    background: var(--bg);
+    border-radius: 20px;
+    padding: clamp(28px, 3.4vw, 44px) clamp(28px, 3.6vw, 48px);
+    text-align: left;
+  }
+  .notfit-title {
+    margin: 0 0 clamp(18px, 2vw, 24px);
+    text-align: center;
+    font-size: clamp(14px, 1.1vw, 15.5px);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+  .notfit-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(12px, 1.4vw, 16px);
+  }
+  .notfit-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: clamp(15px, 1.18vw, 16.5px);
+    line-height: 1.55;
+    color: var(--ink-muted);
+  }
+  .notfit-mark {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    color: var(--ink-muted);
+    opacity: 0.7;
+    margin-top: 2px;
+  }
+
+  /* ============================================================
+     CREDIBILITY — stats + featured creators + range wall
+     ============================================================ */
+  .stats-row {
+    margin: clamp(48px, 5.5vw, 72px) auto 0;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(28px, 3vw, 48px);
+    text-align: center;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .stat-number {
+    font-size: clamp(48px, 6.4vw, 88px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 0.95;
+    font-feature-settings: "ss01", "tnum";
+  }
+  .stat-label {
+    font-size: clamp(13px, 1.05vw, 14.5px);
+    color: var(--ink-muted);
+    margin: clamp(12px, 1.5vw, 18px) 0 0;
+    letter-spacing: 0.01em;
+    max-width: 22ch;
+    line-height: 1.45;
+  }
+
+  .sub-section-heading {
+    margin: clamp(64px, 8vw, 104px) auto clamp(28px, 3.4vw, 44px);
+    text-align: center;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 34ch;
+    letter-spacing: -0.012em;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+
+  /* Featured creators (the four largest accounts) */
+  .creators-row {
+    margin: 0 auto;
+    max-width: 1140px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(16px, 1.8vw, 24px);
+    text-align: left;
+  }
+  .creator-card {
+    border: 1px solid var(--hairline);
+    background: #FBF9F3;
+    border-radius: 18px;
+    padding: clamp(18px, 1.8vw, 22px);
+    display: flex;
+    flex-direction: column;
+  }
+  .creator-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
+    background:
+      repeating-linear-gradient(135deg,
+        transparent 0 14px,
+        rgba(24, 23, 26, 0.045) 14px 15px),
+      var(--bg);
+    border: 1px solid var(--hairline);
+    margin-bottom: clamp(16px, 1.8vw, 22px);
+    overflow: hidden;
+  }
+  .creator-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+  }
+  .creator-name {
+    font-size: clamp(17px, 1.4vw, 19px);
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 4px;
+    letter-spacing: -0.005em;
+  }
+  .creator-niche {
+    font-size: clamp(13.5px, 1.1vw, 15px);
+    color: var(--ink-muted);
+    margin: 0 0 clamp(14px, 1.6vw, 20px);
+    line-height: 1.45;
+  }
+  .creator-followers {
+    font-size: clamp(22px, 2vw, 28px);
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    font-feature-settings: "tnum";
+    margin: auto 0 0;
+    line-height: 1;
+  }
+  .creator-followers-label {
+    font-size: clamp(11.5px, 0.95vw, 13px);
+    color: var(--ink-muted);
+    margin: 6px 0 0;
+    letter-spacing: 0.02em;
+  }
+
+  /* Range wall */
+  .range-grid {
+    margin: 0 auto;
+    max-width: 1140px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(14px, 1.8vw, 22px);
+    text-align: left;
+  }
+  .range-card {
+    border: 1px solid var(--hairline);
+    background: #FBF9F3;
+    border-radius: 14px;
+    padding: clamp(14px, 1.6vw, 18px);
+    display: flex;
+    flex-direction: column;
+  }
+  .range-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    background:
+      repeating-linear-gradient(135deg,
+        transparent 0 12px,
+        rgba(24, 23, 26, 0.045) 12px 13px),
+      var(--bg);
+    border: 1px solid var(--hairline);
+    margin-bottom: clamp(12px, 1.4vw, 16px);
+    overflow: hidden;
+  }
+  .range-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+  }
+  .range-name {
+    font-size: clamp(14.5px, 1.15vw, 16px);
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 4px;
+    letter-spacing: -0.005em;
+  }
+  .range-niche {
+    font-size: clamp(12px, 0.95vw, 13.5px);
+    color: var(--ink-muted);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  @media (max-width: 980px) {
+    .creators-row { grid-template-columns: repeat(2, 1fr); max-width: 600px; }
+    .range-grid   { grid-template-columns: repeat(2, 1fr); max-width: 560px; }
+  }
+  @media (max-width: 560px) {
+    .stats-row    { grid-template-columns: 1fr; }
+    .creators-row { grid-template-columns: 1fr; max-width: 360px; }
+  }
+
+  /* ============================================================
+     SECTION 9 — How to apply : 4 connected steps
+     ============================================================ */
+  .steps {
+    margin: clamp(48px, 5.5vw, 72px) auto 0;
+    max-width: 1080px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(20px, 2vw, 28px);
+    position: relative;
+  }
+  /* The faint connecting rail behind the step numerals */
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: var(--hairline);
+    z-index: 0;
+  }
+  .step {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .step-num {
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    display: grid;
+    place-items: center;
+    margin-bottom: clamp(20px, 2.2vw, 26px);
+    font-feature-settings: "tnum";
+  }
+  .step-label {
+    font-size: clamp(15.5px, 1.25vw, 17.5px);
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0 0 8px;
+    letter-spacing: -0.005em;
+  }
+  .step-detail {
+    font-size: clamp(13.5px, 1.05vw, 15px);
+    color: var(--ink-muted);
+    line-height: 1.55;
+    margin: 0;
+    max-width: 26ch;
+  }
+  @media (max-width: 880px) {
+    .steps {
+      grid-template-columns: 1fr;
+      max-width: 420px;
+      gap: 28px;
+    }
+    .steps::before { display: none; }
+  }
+
+  /* ============================================================
+     SECTION 10 — About the founder
+     ============================================================ */
+  .founder {
+    margin: clamp(48px, 5vw, 64px) auto 0;
+    max-width: 1040px;
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    gap: clamp(36px, 4.5vw, 72px);
+    align-items: center;
+    text-align: left;
+  }
+  .founder-photo {
+    aspect-ratio: 4 / 5;
+    width: 100%;
+    border-radius: 20px;
+    border: 1px solid var(--hairline);
+    position: relative;
+    overflow: hidden;
+    background: #16151A;
+  }
+  .founder-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 44% 30%;
+    display: block;
+  }
+  /* A tasteful Instagram chip resting on the photo. The chip uses a soft
+     paper tint with a backdrop blur so it reads as the page surface, not a
+     glossy badge. No drop shadow — just a hairline border. */
+  .founder-ig {
+    position: absolute;
+    left: clamp(14px, 1.8vw, 22px);
+    bottom: clamp(14px, 1.8vw, 22px);
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 16px 10px 12px;
+    background: rgba(247, 244, 238, 0.94);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    color: var(--ink);
+    transition: background .25s ease, transform .25s ease;
+  }
+  .founder-ig:hover {
+    background: var(--bg);
+    transform: translateY(-1px);
+  }
+  .founder-ig svg {
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+  .founder-ig-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .founder-ig-handle {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+  }
+  .founder-ig-meta {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+    letter-spacing: 0.02em;
+  }
+  .founder-name {
+    font-size: clamp(14.5px, 1.15vw, 16px);
+    color: var(--ink-muted);
+    margin: 0 0 clamp(10px, 1.2vw, 14px);
+    letter-spacing: 0.005em;
+  }
+  .founder-name strong { color: var(--ink); font-weight: 500; }
+  .founder-heading {
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 500;
+    line-height: 1.22;
+    letter-spacing: -0.018em;
+    color: var(--ink);
+    margin: 0 0 clamp(22px, 2.6vw, 30px);
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .founder-body {
+    font-size: clamp(16px, 1.3vw, 18px);
+    line-height: 1.65;
+    color: #2A282E;
+  }
+  .founder-body p { margin: 0 0 1.1em; }
+  .founder-body p:last-child { margin-bottom: 0; }
+  @media (max-width: 820px) {
+    .founder { grid-template-columns: 1fr; max-width: 540px; }
+    .founder-photo { aspect-ratio: 4 / 3; }
+  }
+
+  /* ============================================================
+     SECTION 11 — FAQ
+     ============================================================ */
+  .faq {
+    margin: clamp(40px, 5vw, 64px) auto 0;
+    max-width: 800px;
+    text-align: left;
+  }
+  .faq-item {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .faq-item:first-of-type { border-top: 1px solid var(--hairline); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: clamp(20px, 2vw, 26px) 0;
+    font-size: clamp(16px, 1.3vw, 18px);
+    font-weight: 500;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::marker { content: ""; }
+  .faq-icon {
+    flex: 0 0 auto;
+    width: 18px; height: 18px;
+    color: var(--accent);
+    transition: transform .25s ease;
+    margin-top: 4px;
+  }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-answer {
+    padding: 0 0 clamp(22px, 2.2vw, 26px);
+    max-width: 64ch;
+    font-size: clamp(15px, 1.2vw, 16.5px);
+    line-height: 1.65;
+    color: #2A282E;
+    margin: 0;
+  }
+
+  /* ============================================================
+     SECTION 12 — Final CTA
+     ============================================================ */
+  .final-cta {
+    margin: 0 auto;
+    max-width: 720px;
+    text-align: center;
+  }
+  .final-cta-body {
+    margin: clamp(22px, 2.4vw, 32px) auto 0;
+    font-size: clamp(16.5px, 1.35vw, 18.5px);
+    line-height: 1.6;
+    color: #2A282E;
+    max-width: 56ch;
+  }
+  .final-cta-body p { margin: 0 0 1em; }
+  .final-cta-body p:last-child { margin-bottom: 0; }
+  .final-cta .cta-wrap { margin-top: clamp(32px, 3.5vw, 44px); }
+  .final-cta .cta {
+    padding: 18px 32px;
+    font-size: clamp(16px, 1.35vw, 17.5px);
+  }
+</style>
+</head>
+<body>
+  <main>
+    <div class="hero-stack">
+      <img class="tgo-mark" src="assets/tgo-mark.png" alt="Trainer Goes Online" />
+      <img class="logo" src="assets/logo.png" alt="Done For You Leads Challenge" />
+
+    <section class="hero" aria-label="Hero">
+      <p class="eyebrow">
+        Only for coaches, experts &amp; creators making at least ₹2&nbsp;lakhs/month
+      </p>
+
+      <h1 class="headline">
+        For the next <span class="em">7&nbsp;days</span>, we&rsquo;ll take over your entire marketing<br />and get you at least <span class="em">7&nbsp;qualified leads</span>.
+      </h1>
+
+      <p class="sub">
+        <span class="lede">Try it, test it,</span> and let us show you how the next 7 days can break a leads problem you&rsquo;ve been stuck with for years.
+      </p>
+    </section>
+
+    <!-- VSL video block ------------------------------------------------ -->
+    <div class="vsl-wrap">
+      <div class="vsl" role="button" tabindex="0" aria-label="Play introduction video">
+        <img class="vsl-thumb" src="assets/vsl-thumbnail.png" alt="Akshay introducing the 7-day Done For You Leads Challenge" />
+        <button class="vsl-play" type="button" aria-label="Play">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 5.5v13a1 1 0 0 0 1.54.84l10.3-6.5a1 1 0 0 0 0-1.68L8.54 4.66A1 1 0 0 0 7 5.5z"/>
+          </svg>
+        </button>
+      </div>
+      <p class="vsl-caption">
+        <span class="row"><span class="lede">Press play.</span> This explains everything in under 5 minutes.</span>
+        <span class="row">Akshay walks you through exactly how the 7 days work.</span>
+      </p>
+    </div>
+
+    <!-- Offer card ----------------------------------------------------- -->
+    <section class="offer" aria-labelledby="offer-heading" data-om-id="fe96316b:29">
+      <header class="offer-header">
+        <p class="offer-eyebrow">The offer</p>
+        <h2 class="offer-heading" id="offer-heading">Here&rsquo;s what you&rsquo;re getting</h2>
+      </header>
+      <ul class="offer-list">
+        <li class="offer-item">
+          <span class="offer-num" aria-hidden="true">01</span>
+          <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5l3.5 3.5L16 5.5"/>
+          </svg>
+          <span>Our founder shoots and runs your ad, on camera, with you</span>
+        </li>
+        <li class="offer-item">
+          <span class="offer-num" aria-hidden="true">02</span>
+          <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5l3.5 3.5L16 5.5"/>
+          </svg>
+          <span>The whole campaign is built, run and managed by us</span>
+        </li>
+        <li class="offer-item">
+          <span class="offer-num" aria-hidden="true">03</span>
+          <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5l3.5 3.5L16 5.5"/>
+          </svg>
+          <span>At least 7 qualified leads in 7 days, sent straight to you</span>
+        </li>
+        <li class="offer-item">
+          <span class="offer-num" aria-hidden="true">04</span>
+          <svg class="check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 10.5l3.5 3.5L16 5.5"/>
+          </svg>
+          <span>You don&rsquo;t lift a finger on marketing. You just take the calls.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CTA ------------------------------------------------------------ -->
+    <div class="cta-wrap">
+      <a class="cta" href="#apply" role="button">Apply to test-drive the Challenge for 7 days</a>
+      <p class="cta-microline">Takes 2 minutes. ₹97 to apply, fully refunded if we&rsquo;re not the right fit.</p>
+    </div>
+
+    <!-- Trust strip ---------------------------------------------------- -->
+    <section class="trust" aria-label="Proof points">
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10" cy="10" r="7.5"/>
+          <path d="M10 5.5V10l3 2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>7 years running ads in the coaching space</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="7.5" cy="7.5" r="2.4"/>
+          <circle cx="13.5" cy="8.5" r="1.9"/>
+          <path d="M3 15.5c.6-2.3 2.4-3.4 4.5-3.4s3.9 1.1 4.5 3.4" stroke-linecap="round"/>
+          <path d="M12.2 15.5c.5-1.7 1.7-2.5 3-2.5s2.3.8 2.6 2.5" stroke-linecap="round"/>
+        </svg>
+        <span>900+ coaches &amp; creators worked with globally</span>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="2.5" y="8" width="15" height="4" rx="2"/>
+          <rect x="2.5" y="8" width="4.5" height="4" rx="2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Only a handful of spots taken each month</span>
+      </div>
+    </section>
+    </div>
+
+    <!-- ====================================================
+         SECTION 2 — What this is
+         Plain comprehension. Centered heading, then well-spaced
+         body paragraphs. No cards, no icons, no decoration.
+         ==================================================== -->
+    <section class="section section--light" id="what-this-is" aria-labelledby="what-this-is-heading">
+      <div class="section-inner">
+        <div class="wtf-headline">
+          <img class="wtf-mark" src="assets/wtf-mark.png" alt="WTF" />
+          <h2 class="wtf-heading" id="what-this-is-heading">
+            is the Done-For-You Challenge?
+          </h2>
+        </div>
+        <div class="wtf-body">
+          <p>Most agency pages make you read for <strong>ten minutes</strong> before you find out what you&rsquo;re buying. Here it is, plainly.</p>
+          <p>For <span class="em">7&nbsp;days</span>, we run a lead generation campaign for your business. Our founder, <strong>Akshay, personally shoots and appears in your ad</strong>. His team handles the rest, the offer-message refinement, the polished 4K graphic ads, the targeting, the setup, and the daily managing. <strong>Qualified leads come straight to you, already screened.</strong></p>
+          <p><strong>You don&rsquo;t open Ads Manager. You don&rsquo;t write copy. You don&rsquo;t learn a single tool.</strong> The only thing on your plate is the part you actually want, <span class="em">talking to the leads and closing them</span>.</p>
+          <p><strong>Seven days. No long contract, no retainer.</strong> Real leads, and then you decide what happens next.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         CREDIBILITY — scale, featured creators, range wall.
+         Sits high in the page after "what this is" to
+         establish proof of scale before the deeper content.
+         ==================================================== -->
+    <section class="section section--light" id="credibility" aria-labelledby="credibility-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="credibility-heading" style="max-width: 36ch;">
+          The coaches, creators and experts<br />who already trust us
+        </h2>
+
+        <div class="stats-row">
+          <div class="stat">
+            <span class="stat-number">900+</span>
+            <span class="stat-label">coaches, creators and experts worked with</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">7 years</span>
+            <span class="stat-label">doing this, every single day</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">50M+</span>
+            <span class="stat-label">combined audience across the people we&rsquo;ve worked with</span>
+          </div>
+        </div>
+
+        <p class="section-closing">This isn&rsquo;t a new experiment. It&rsquo;s what we&rsquo;ve done quietly for seven years.</p>
+
+        <h3 class="sub-section-heading">Including some of the biggest names in the space</h3>
+
+        <div class="creators-row">
+          <article class="creator-card">
+            <div class="creator-photo"><img src="assets/creator-sonia.jpeg" alt="Sonia" style="object-position: center 20%;" /></div>
+            <p class="creator-name">Sonia</p>
+            <p class="creator-niche">Women&rsquo;s Health Creator &amp; Coach</p>
+            <p class="creator-followers">2.3M</p>
+            <p class="creator-followers-label">followers</p>
+          </article>
+          <article class="creator-card">
+            <div class="creator-photo"><img src="assets/creator-hirav.jpeg" alt="Hirav" /></div>
+            <p class="creator-name">Hirav</p>
+            <p class="creator-niche">Fitness Creator &amp; Coach</p>
+            <p class="creator-followers">2M</p>
+            <p class="creator-followers-label">followers</p>
+          </article>
+          <article class="creator-card">
+            <div class="creator-photo"><img src="assets/creator-asveth.png" alt="Asveth" /></div>
+            <p class="creator-name">Asveth</p>
+            <p class="creator-niche">Athlete &amp; Men&rsquo;s Fitness Coach</p>
+            <p class="creator-followers">700K</p>
+            <p class="creator-followers-label">followers</p>
+          </article>
+          <article class="creator-card">
+            <div class="creator-photo"><img src="assets/creator-arjun.jpeg" alt="Arjun" /></div>
+            <p class="creator-name">Arjun</p>
+            <p class="creator-niche">Transformation Coach &amp; Creator</p>
+            <p class="creator-followers">500K</p>
+            <p class="creator-followers-label">followers</p>
+          </article>
+        </div>
+
+        <h3 class="sub-section-heading">And a real range of experts across very different fields</h3>
+
+        <div class="range-grid">
+          <article class="range-card">
+            <div class="range-photo"><img src="assets/range-palak.jpeg" alt="Palak" /></div>
+            <p class="range-name">Palak</p>
+            <p class="range-niche">Age Reversal Expert &amp; Creator</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo"><img src="assets/range-saanchi.png" alt="Saanchi" style="object-position: center 18%;" /></div>
+            <p class="range-name">Saanchi</p>
+            <p class="range-niche">Bollywood&rsquo;s Celebrity Nutritionist</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo"><img src="assets/range-sourobh.jpeg" alt="Sourobh" /></div>
+            <p class="range-name">Sourobh</p>
+            <p class="range-niche">Knee, Back &amp; Neck Pain Expert</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo" aria-hidden="true"></div>
+            <p class="range-name">Nimisha</p>
+            <p class="range-niche">Luxury Interior Designer</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo"><img src="assets/range-govind.png" alt="Govind" style="object-position: center 22%;" /></div>
+            <p class="range-name">Govind</p>
+            <p class="range-niche">International Consciousness Coach</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo" aria-hidden="true"></div>
+            <p class="range-name">Satyam</p>
+            <p class="range-niche">Ironman Triathlon Coach</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo" aria-hidden="true"></div>
+            <p class="range-name">Smitha</p>
+            <p class="range-niche">Healthcare Communication Coach</p>
+          </article>
+          <article class="range-card">
+            <div class="range-photo" aria-hidden="true"></div>
+            <p class="range-name">Sonali Badani</p>
+            <p class="range-niche">Relationship Coach</p>
+          </article>
+        </div>
+
+        <p class="section-closing">From multi-million-follower creators to specialist experts, the same approach works across all of it.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 3 — The problem
+         Soft contrasting tone. Calm, typographic, no decoration.
+         ==================================================== -->
+    <section class="section section--soft" id="the-problem" aria-label="The problem">
+      <div class="section-inner">
+        <img class="problem-graphic" src="assets/problem-headline.png" alt="You’re good at what you do. So why are the right leads still so hard to reach?" />
+        <div class="section-body">
+          <p>It usually comes down to one of a few honest reasons.</p>
+          <p>Maybe ads worked for you once, then Meta changed something and the leads quietly dried up. Maybe you handed an agency two or three lakhs, got passed to a junior you were never introduced to, and watched the money go while the founder you signed up with was nowhere to be found. Maybe you&rsquo;ve never run ads at all, because betting that kind of money on something you can&rsquo;t control never felt worth the risk. Or maybe you&rsquo;ve grown this far on your own audience and referrals, and you&rsquo;ve quietly hit the ceiling of what that can do.</p>
+          <p>Different roads, same place. A business that deserves more leads than it&rsquo;s getting, and no reliable way to fix that.</p>
+          <p>You don&rsquo;t need another person telling you leads are out there. You need to see qualified leads actually come in, for your business, without betting a fortune to find out.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 4 — Why this works
+         Three reasons, equal visual weight, oversized numerals
+         as the visual anchor.
+         ==================================================== -->
+    <section class="section section--light" id="why-this-works" aria-labelledby="why-this-works-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="why-this-works-heading">
+          Why this gets you qualified leads, when the last attempt didn&rsquo;t
+        </h2>
+        <p class="section-intro">Three reasons, and none of them are complicated.</p>
+
+        <div class="why-grid">
+          <article class="why-card">
+            <p class="why-number" aria-hidden="true">01</p>
+            <h3 class="why-label">The founder builds the ad himself</h3>
+            <p class="why-body">Not a freelancer, not a junior who started last month. Akshay has spent 7 years running ads in the coaching space, and he personally shoots the ad with you. Behind him, his team produces it at a quality most agencies don&rsquo;t reach, polished 4K graphic ads, refined offer messaging, the production weight that makes the difference between an ad that runs and an ad that converts.</p>
+          </article>
+          <article class="why-card">
+            <p class="why-number" aria-hidden="true">02</p>
+            <h3 class="why-label">Every lead is screened before it reaches you</h3>
+            <p class="why-body">Most agencies pass you any contact who shows interest. Our process screens every lead through a series of qualifying questions before it ever reaches you, so only the people who genuinely fit what you sell get through. You&rsquo;re not handed random clicks. You&rsquo;re handed people worth your time.</p>
+          </article>
+          <article class="why-card">
+            <p class="why-number" aria-hidden="true">03</p>
+            <h3 class="why-label">It&rsquo;s genuinely done for you</h3>
+            <p class="why-body">No dashboard to learn at 11pm. We build it, run it, and manage it daily for the full 7 days. Your work starts when a qualified lead is in your hands.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 5 — What you get
+         Four deliverable cards in a balanced grid.
+         ==================================================== -->
+    <section class="section section--light" id="what-you-get" aria-labelledby="what-you-get-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="what-you-get-heading">
+          Everything included in your 7&nbsp;days
+        </h2>
+
+        <div class="deliv-grid">
+          <article class="deliv-card">
+            <svg class="deliv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2.5" y="6" width="14" height="12" rx="2"/>
+              <path d="M16.5 10l5-2.5v9L16.5 14"/>
+            </svg>
+            <h3 class="deliv-label">A founder-built ad</h3>
+            <p class="deliv-text">An ad shot by our founder, on camera, with you, and produced by his team in 4K with polished graphics and refined offer messaging.</p>
+          </article>
+
+          <article class="deliv-card">
+            <svg class="deliv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7h10"/><path d="M18 7h2"/>
+              <circle cx="16" cy="7" r="2"/>
+              <path d="M4 12h2"/><path d="M10 12h10"/>
+              <circle cx="8" cy="12" r="2"/>
+              <path d="M4 17h8"/><path d="M16 17h4"/>
+              <circle cx="14" cy="17" r="2"/>
+            </svg>
+            <h3 class="deliv-label">Full campaign setup</h3>
+            <p class="deliv-text">The targeting, the ad account, and the entire lead-capture system, all handled by our team.</p>
+          </article>
+
+          <article class="deliv-card">
+            <svg class="deliv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="15" rx="2"/>
+              <path d="M3 9h18"/>
+              <path d="M8 3v4"/><path d="M16 3v4"/>
+              <path d="M7 13h3"/><path d="M7 16h6"/>
+            </svg>
+            <h3 class="deliv-label">Daily management</h3>
+            <p class="deliv-text">Seven days of active daily management. We watch the campaign and adjust it while it runs.</p>
+          </article>
+
+          <article class="deliv-card">
+            <svg class="deliv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4.5 12.5l4.5 4.5L20 6"/>
+            </svg>
+            <h3 class="deliv-label">Qualified leads delivered</h3>
+            <p class="deliv-text">Leads delivered straight to you, screened by our system so each one is worth a real conversation.</p>
+          </article>
+        </div>
+
+        <p class="section-closing">And one straight promise underneath it all, which comes next.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 6 — The cost, and the refund
+         Body copy wrapped around a prominent refund panel
+         featuring the big-number "100%" treatment.
+         ==================================================== -->
+    <section class="section section--soft" id="cost-and-refund" aria-labelledby="cost-and-refund-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="cost-and-refund-heading">
+          A small fraction of what an agency normally costs
+        </h2>
+
+        <div class="section-body">
+          <p>A full agency engagement runs into lakhs, paid upfront, locked into a long contract. This is not that.</p>
+          <p>The Done-For-You Challenge costs a small fraction of our normal agency fee, for <span class="em">7 days</span>, with only a tiny ad budget on top. It&rsquo;s the low-risk way to see what we do, before there&rsquo;s ever a bigger conversation.</p>
+        </div>
+
+        <div class="refund-panel" role="group" aria-label="Refund promise">
+          <p class="refund-number" aria-hidden="true">100%</p>
+          <p class="refund-text">
+            If we don&rsquo;t deliver at least <strong>7 qualified leads</strong> in your 7 days, you get a <strong>100% refund</strong>. No forms, no argument, no chasing us for it.
+          </p>
+        </div>
+
+        <div class="section-body">
+          <p>We share exact numbers with the people we select, not on this page. That&rsquo;s deliberate. Akshay builds every ad personally, so we run this for only a handful of coaches at a time, and we want to know it&rsquo;s a real fit before we talk specifics. That&rsquo;s why there&rsquo;s an application, and why it isn&rsquo;t open to everyone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 7 — Proof
+         Three case-study cards anchored by big numbers,
+         followed by a single restrained testimonial.
+         ==================================================== -->
+    <section class="section section--light" id="proof" aria-labelledby="proof-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="proof-heading">
+          This already works. Here&rsquo;s the proof.
+        </h2>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <p class="case-number" aria-hidden="true">[X]</p>
+            <p class="case-unit">qualified leads</p>
+            <p class="case-result">[Concrete result line — e.g. delivered in a 7&#8209;day window on a small test budget.]</p>
+            <p class="case-client"><strong>[Client name]</strong><br/>[Niche]</p>
+          </article>
+
+          <article class="case-card">
+            <p class="case-number" aria-hidden="true">₹[X]</p>
+            <p class="case-unit">cost per lead</p>
+            <p class="case-result">[Concrete result line — e.g. dropped from ₹[X] to ₹[X] after switching to filtered lead forms.]</p>
+            <p class="case-client"><strong>[Client name]</strong><br/>[Niche]</p>
+          </article>
+
+          <article class="case-card">
+            <p class="case-number" aria-hidden="true">[X]</p>
+            <p class="case-unit">sales closed</p>
+            <p class="case-result">[Concrete result line — e.g. closed from the leads delivered during the Challenge.]</p>
+            <p class="case-client"><strong>[Client name]</strong><br/>[Niche]</p>
+          </article>
+        </div>
+
+        <figure class="testimonial">
+          <blockquote class="testimonial-quote">&ldquo;[One real quote from a coach, under 25 words, plain and specific. Leave as placeholder until a real one is approved.]&rdquo;</blockquote>
+          <figcaption class="testimonial-attr">[Coach name] &middot; [Niche]</figcaption>
+        </figure>
+
+        <p class="section-closing">Across [X] years and [X]+ coaches and creators, this same approach, founder-built ads and filtered lead forms, is what brings in qualified leads. The Challenge is that approach in a 7-day window, so you can see it for yourself.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 8 — Who this is for, and who it isn't
+         Two visually distinct groups: a solid "for you" set
+         and a quieter dashed "not for you" set.
+         ==================================================== -->
+    <section class="section section--soft" id="fit" aria-labelledby="fit-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="fit-heading">
+          Who the Done-For-You Challenge is for?
+        </h2>
+        <p class="section-intro">
+          This isn&rsquo;t open to everyone. We run it for a small number of coaches, creators and experts at a time, and it works best for one of these three.
+        </p>
+
+        <div class="personas">
+          <img class="persona-img" src="assets/persona-coaches.png" alt="Coaches — You run a coaching business that’s already working, and you want a steady, reliable flow of qualified leads coming in." />
+          <img class="persona-img" src="assets/persona-creators.png" alt="Creators — You’ve built a real audience, and now you want to turn that reach into a steady flow of qualified leads for your business." />
+          <img class="persona-img" src="assets/persona-experts.png" alt="Experts — You’re known for being genuinely good at your work, but most of your clients still come from referrals. You want a way to reach people who don’t already know you." />
+        </div>
+
+        <div class="notfit-panel" role="group" aria-label="This isn’t the right fit if">
+          <p class="notfit-title">This isn&rsquo;t the right fit if</p>
+          <ul class="notfit-list">
+            <li class="notfit-item">
+              <svg class="notfit-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 10h10"/></svg>
+              <span>You don&rsquo;t have an offer that&rsquo;s already selling</span>
+            </li>
+            <li class="notfit-item">
+              <svg class="notfit-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 10h10"/></svg>
+              <span>You&rsquo;re not yet at consistent monthly revenue</span>
+            </li>
+            <li class="notfit-item">
+              <svg class="notfit-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 10h10"/></svg>
+              <span>You want someone to close the leads for you too. We bring you people worth calling. The calling stays with you.</span>
+            </li>
+          </ul>
+        </div>
+
+        <p class="section-closing">We&rsquo;re honest about who this is for, because the Challenge only works when it&rsquo;s a genuine fit. That&rsquo;s the entire reason there&rsquo;s an application.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 9 — How to apply : 4-step process flow
+         ==================================================== -->
+    <section class="section section--light" id="how" aria-labelledby="how-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="how-heading">
+          How it works from here
+        </h2>
+
+        <div class="steps" role="list">
+          <div class="step" role="listitem">
+            <div class="step-num" aria-hidden="true">1</div>
+            <p class="step-label">Apply</p>
+            <p class="step-detail">Fill out a short application, about 2 minutes, and tell us about your business.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-num" aria-hidden="true">2</div>
+            <p class="step-label">Pay ₹97 to apply</p>
+            <p class="step-detail">It&rsquo;s small on purpose, it tells us you&rsquo;re serious, and it&rsquo;s fully refunded if we&rsquo;re not the right fit.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-num" aria-hidden="true">3</div>
+            <p class="step-label">Book your call</p>
+            <p class="step-detail">If it looks like a fit, you book a call with our team. That&rsquo;s where we walk through the exact numbers and how your 7 days would run.</p>
+          </div>
+          <div class="step" role="listitem">
+            <div class="step-num" aria-hidden="true">4</div>
+            <p class="step-label">Your Challenge begins</p>
+            <p class="step-detail">If we&rsquo;re a match, your Done-For-You Challenge starts.</p>
+          </div>
+        </div>
+
+        <p class="section-closing">The ₹97 is the only thing you pay today. Everything else is a conversation, after you&rsquo;re selected.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 10 — About the founder
+         Two-part block: photo placeholder + composed text.
+         ==================================================== -->
+    <section class="section section--soft" id="founder" aria-labelledby="founder-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="founder-heading">
+          Who&rsquo;s actually building your ad
+        </h2>
+
+        <div class="founder">
+          <div class="founder-photo">
+            <img class="founder-img" src="assets/founder.webp" alt="Akshay Paliwal, founder of Trainer Goes Online" />
+            <a class="founder-ig" href="https://instagram.com/akshaypaliwal" target="_blank" rel="noopener noreferrer" aria-label="Akshay on Instagram, 15K followers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>
+              </svg>
+              <span class="founder-ig-text">
+                <span class="founder-ig-handle">@akshaypaliwal</span>
+                <span class="founder-ig-meta">15K followers</span>
+              </span>
+            </a>
+          </div>
+          <div class="founder-text">
+            <p class="founder-name"><strong>Akshay Paliwal</strong>, Co-Founder &amp; CEO | TrainerGoesOnline</p>
+            <div class="founder-body">
+              <p>Most agency founders sell you the deal and then disappear. You never really see them again once the contract is signed. That&rsquo;s the exact thing that&rsquo;s burned a lot of good coaches.</p>
+              <p>Akshay runs this differently. He personally shoots the ad with you, on camera, because 7 years in the coaching space have taught him the ad works better when the person who understands the space is the one making it. When you do the Challenge, the founder isn&rsquo;t a name on a contract. He&rsquo;s the person making your campaign.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 11 — FAQ
+         Native <details> accordion. Six Q&A pairs.
+         ==================================================== -->
+    <section class="section section--light" id="faq" aria-labelledby="faq-heading">
+      <div class="section-inner">
+        <h2 class="section-heading" id="faq-heading">
+          Honest answers to what you&rsquo;re probably thinking
+        </h2>
+
+        <div class="faq">
+          <details class="faq-item">
+            <summary>
+              <span>Why is this so much cheaper than your full agency fee?</span>
+              <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            </summary>
+            <p class="faq-answer">Because it&rsquo;s meant to be. We&rsquo;d rather show you what we do than tell you. A small, low-risk Challenge is how we like to introduce ourselves. If it works and you want to go further, that&rsquo;s a conversation, not a catch.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What if I don&rsquo;t get enough leads?</span>
+              <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            </summary>
+            <p class="faq-answer">If we don&rsquo;t deliver at least 7 qualified leads in the 7 days, you get a full refund. The delivery is on us.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What if the leads aren&rsquo;t good quality?</span>
+              <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            </summary>
+            <p class="faq-answer">Every lead is screened by our system before it reaches you. We also confirm what &ldquo;qualified&rdquo; means for your business on the call, so you&rsquo;re not guessing.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>How much time do I have to put in?</span>
+              <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            </summary>
+            <p class="faq-answer">Almost none on the marketing side. We handle the campaign end to end. Your job is to call the leads.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What happens after the 7 days?</span>
+              <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            </summary>
+            <p class="faq-answer">You keep your leads and you decide. No lock-in. If you want to keep going with us, we&rsquo;ll talk. If not, that&rsquo;s completely fine.</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Why do I have to apply and pay ₹97?</span>
+              <svg class="faq-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"/></svg>
+            </summary>
+            <p class="faq-answer">Akshay builds every ad personally, so we can only take a handful of coaches at a time. The application makes sure it&rsquo;s a real fit, and the ₹97 is a small seriousness check, fully refunded if we&rsquo;re not right for you.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         SECTION 12 — Final CTA
+         Calm, decisive closing block.
+         ==================================================== -->
+    <section class="section section--light" id="final-cta" aria-labelledby="final-cta-heading">
+      <div class="section-inner final-cta">
+        <h2 class="section-heading" id="final-cta-heading">
+          7&nbsp;days. Real leads. See it for yourself.
+        </h2>
+        <div class="final-cta-body">
+          <p>If ads have stopped working for you, or you&rsquo;ve never trusted them enough to start, this is the low-risk way to find out what&rsquo;s possible. The founder shoots your campaign with you himself, and you get a full refund if we don&rsquo;t deliver.</p>
+          <p>It&rsquo;s open to only a handful of coaches at a time, and it starts with a 2-minute application.</p>
+        </div>
+        <div class="cta-wrap">
+          <a class="cta" href="#apply" role="button">Apply to test-drive the Challenge for 7&nbsp;days</a>
+          <p class="cta-microline">₹97 to apply, fully refunded if we&rsquo;re not the right fit.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
