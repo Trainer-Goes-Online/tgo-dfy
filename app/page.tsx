@@ -690,8 +690,8 @@ export default function Page() {
 
           {/* ====================================================
                SECTION 7 — Proof
-               Three case-study cards anchored by big numbers,
-               followed by a single restrained testimonial.
+               Three video client-story cards (branded placeholders until
+               real thumbnails + URLs land), closed by a specific stat line.
                ==================================================== */}
           <section className="section section--light" id="proof" aria-labelledby="proof-heading">
             <div className="section-inner">
@@ -702,33 +702,55 @@ export default function Page() {
 
               <div className="case-grid">
                 <article className="case-card">
-                  <p className="case-number" aria-hidden="true">[X]</p>
-                  <p className="case-unit">qualified leads</p>
-                  <p className="case-result">[Concrete result line — e.g. delivered in a 7&#8209;day window on a small test budget.]</p>
-                  <p className="case-client"><strong>[Client name]</strong><br />[Niche]</p>
+                  <div className="case-video" role="button" tabIndex={0} aria-label="Play client story (coming soon)">
+                    <span className="case-vlabel">Client story</span>
+                    <span className="case-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10.3-6.5a1 1 0 0 0 0-1.68L9.54 4.66A1 1 0 0 0 8 5.5z"/></svg>
+                    </span>
+                    <span className="case-runtime">2:38</span>
+                  </div>
+                  <div className="case-body">
+                    <h3 className="case-name">Client name</h3>
+                    <div className="case-meta">Coach · City</div>
+                    <div className="case-stars" aria-hidden="true">★★★★★</div>
+                    <p className="case-quote">A verified client story will sit here once it&rsquo;s approved. Placeholder for now.</p>
+                  </div>
                 </article>
 
                 <article className="case-card">
-                  <p className="case-number" aria-hidden="true">₹[X]</p>
-                  <p className="case-unit">cost per lead</p>
-                  <p className="case-result">[Concrete result line — e.g. dropped from ₹[X] to ₹[X] after switching to filtered lead forms.]</p>
-                  <p className="case-client"><strong>[Client name]</strong><br />[Niche]</p>
+                  <div className="case-video" role="button" tabIndex={0} aria-label="Play client story (coming soon)">
+                    <span className="case-vlabel">Client story</span>
+                    <span className="case-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10.3-6.5a1 1 0 0 0 0-1.68L9.54 4.66A1 1 0 0 0 8 5.5z"/></svg>
+                    </span>
+                    <span className="case-runtime">3:12</span>
+                  </div>
+                  <div className="case-body">
+                    <h3 className="case-name">Client name</h3>
+                    <div className="case-meta">Creator · City</div>
+                    <div className="case-stars" aria-hidden="true">★★★★★</div>
+                    <p className="case-quote">A verified client story will sit here once it&rsquo;s approved. Placeholder for now.</p>
+                  </div>
                 </article>
 
                 <article className="case-card">
-                  <p className="case-number" aria-hidden="true">[X]</p>
-                  <p className="case-unit">sales closed</p>
-                  <p className="case-result">[Concrete result line — e.g. closed from the leads delivered during the Challenge.]</p>
-                  <p className="case-client"><strong>[Client name]</strong><br />[Niche]</p>
+                  <div className="case-video" role="button" tabIndex={0} aria-label="Play client story (coming soon)">
+                    <span className="case-vlabel">Client story</span>
+                    <span className="case-play" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.54.84l10.3-6.5a1 1 0 0 0 0-1.68L9.54 4.66A1 1 0 0 0 8 5.5z"/></svg>
+                    </span>
+                    <span className="case-runtime">2:54</span>
+                  </div>
+                  <div className="case-body">
+                    <h3 className="case-name">Client name</h3>
+                    <div className="case-meta">Expert · City</div>
+                    <div className="case-stars" aria-hidden="true">★★★★★</div>
+                    <p className="case-quote">A verified client story will sit here once it&rsquo;s approved. Placeholder for now.</p>
+                  </div>
                 </article>
               </div>
 
-              <figure className="testimonial">
-                <blockquote className="testimonial-quote">&ldquo;[One real quote from a coach, under 25 words, plain and specific. Leave as placeholder until a real one is approved.]&rdquo;</blockquote>
-                <figcaption className="testimonial-attr">[Coach name] &middot; [Niche]</figcaption>
-              </figure>
-
-              <p className="section-closing">Across [X] years and [X]+ coaches and creators, this same approach, founder-built ads and filtered lead forms, is what brings in qualified leads. The Challenge is that approach in a 7-day window, so you can see it for yourself.</p>
+              <p className="section-closing">Across 7 years and 900+ coaches and creators, the same approach, founder-built ads and filtered lead forms, is what brings in qualified leads. The Challenge is that approach in a 7-day window, so you can see it for yourself.</p>
             </div>
           </section>
 
@@ -753,19 +775,22 @@ export default function Page() {
                 <img className="persona-img" src="/assets/persona-experts.png" alt="Experts — You’re known for being genuinely good at your work, but most of your clients still come from referrals. You want a way to reach people who don’t already know you." />
               </div>
 
-              <div className="notfit-panel" role="group" aria-label="This isn’t the right fit if">
-                <p className="notfit-title">This isn&rsquo;t the right fit if</p>
+              <div className="notfit-panel" role="group" aria-label="Please don’t apply if">
+                <span className="notfit-badge" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2.6l9.6 16.8H2.4z"/><path d="M12 9.4v4.6"/><path d="M12 17.4h.01"/></svg>
+                </span>
+                <p className="notfit-title">Please don&rsquo;t apply if</p>
                 <ul className="notfit-list">
                   <li className="notfit-item">
-                    <svg className="notfit-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M5 10h10"/></svg>
+                    <span className="notfit-num" aria-hidden="true">1</span>
                     <span>You don&rsquo;t have an offer that&rsquo;s already selling</span>
                   </li>
                   <li className="notfit-item">
-                    <svg className="notfit-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M5 10h10"/></svg>
+                    <span className="notfit-num" aria-hidden="true">2</span>
                     <span>You&rsquo;re not yet at consistent monthly revenue</span>
                   </li>
                   <li className="notfit-item">
-                    <svg className="notfit-mark" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M5 10h10"/></svg>
+                    <span className="notfit-num" aria-hidden="true">3</span>
                     <span>You want someone to close the leads for you too. We bring you people worth calling. The calling stays with you.</span>
                   </li>
                 </ul>
@@ -795,56 +820,70 @@ export default function Page() {
                 <li className="tl-row" role="listitem">
                   <span className="tl-num" aria-hidden="true">01</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 01 · Kickoff</span>
-                    <p className="tl-title">We script and shoot your ad</p>
+                    <div className="tl-head">
+                      <p className="tl-title">We script and shoot your ad</p>
+                      <span className="tl-pill">Kickoff</span>
+                    </div>
                     <p className="tl-text">Our founder gets on camera with you and writes the ad himself. Not a freelancer, not a template.</p>
                   </div>
                 </li>
                 <li className="tl-row" role="listitem">
                   <span className="tl-num" aria-hidden="true">02</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 02 · Build</span>
-                    <p className="tl-title">Campaign built and launched</p>
+                    <div className="tl-head">
+                      <p className="tl-title">Campaign built and launched</p>
+                      <span className="tl-pill">Build</span>
+                    </div>
                     <p className="tl-text">Targeting, tracking and a filtered lead form, all set up and pushed live the same day.</p>
                   </div>
                 </li>
                 <li className="tl-row" role="listitem">
                   <span className="tl-num" aria-hidden="true">03</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 03 · Live</span>
-                    <p className="tl-title">Running, and reading the data</p>
+                    <div className="tl-head">
+                      <p className="tl-title">Running, and reading the data</p>
+                      <span className="tl-pill">Live</span>
+                    </div>
                     <p className="tl-text">Your ads are live. We watch the first numbers land and read what the early signal is telling us.</p>
                   </div>
                 </li>
                 <li className="tl-row" role="listitem">
                   <span className="tl-num" aria-hidden="true">04</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 04 · Optimize</span>
-                    <p className="tl-title">Daily, hands-on management</p>
+                    <div className="tl-head">
+                      <p className="tl-title">Daily, hands-on management</p>
+                      <span className="tl-pill">Optimize</span>
+                    </div>
                     <p className="tl-text">We cut what isn&rsquo;t working, push budget behind what is, and adjust while the campaign runs.</p>
                   </div>
                 </li>
                 <li className="tl-row" role="listitem">
                   <span className="tl-num" aria-hidden="true">05</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 05 · Leads</span>
-                    <p className="tl-title">First qualified leads land</p>
+                    <div className="tl-head">
+                      <p className="tl-title">First qualified leads land</p>
+                      <span className="tl-pill">Leads</span>
+                    </div>
                     <p className="tl-text">Pre-screened leads start arriving straight to you, each one actually worth a call.</p>
                   </div>
                 </li>
                 <li className="tl-row" role="listitem">
                   <span className="tl-num" aria-hidden="true">06</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 06 · Scale</span>
-                    <p className="tl-title">Tighten and scale</p>
+                    <div className="tl-head">
+                      <p className="tl-title">Tighten and scale</p>
+                      <span className="tl-pill">Scale</span>
+                    </div>
                     <p className="tl-text">As leads flow, we refine targeting and creative to keep the quality high.</p>
                   </div>
                 </li>
                 <li className="tl-row tl-row--final" role="listitem">
                   <span className="tl-num" aria-hidden="true">07</span>
                   <div className="tl-body">
-                    <span className="tl-day">Day 07 · Handover</span>
-                    <p className="tl-title">At least 7 qualified leads, in your hands</p>
+                    <div className="tl-head">
+                      <p className="tl-title">At least 7 qualified leads, in your hands</p>
+                      <span className="tl-pill tl-pill--end">Handover</span>
+                    </div>
                     <p className="tl-text">You finish the week with the leads delivered and a clear picture of what a full engagement looks like.</p>
                   </div>
                 </li>
@@ -864,26 +903,51 @@ export default function Page() {
                 How it works from here
               </h2>
 
-              <div className="steps" role="list">
-                <div className="step" role="listitem" data-accent="1">
-                  <div className="step-num" aria-hidden="true">01</div>
-                  <p className="step-label">Apply</p>
-                  <p className="step-detail">Fill out a short application, about 2 minutes, and tell us about your business.</p>
+              <div className="flow" role="list">
+                <span className="flow-rail" aria-hidden="true"></span>
+
+                <div className="fstep" role="listitem">
+                  <span className="fstep-node" aria-hidden="true">01</span>
+                  <div className="fstep-card">
+                    <span className="fstep-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="3.5" width="14" height="17" rx="2.2"/><path d="M9 8h6M9 12h6M9 16h3.5"/></svg>
+                    </span>
+                    <p className="fstep-label">Apply</p>
+                    <p className="fstep-detail">Fill out a short application, about 2 minutes, and tell us about your business.</p>
+                  </div>
                 </div>
-                <div className="step" role="listitem" data-accent="2">
-                  <div className="step-num" aria-hidden="true">02</div>
-                  <p className="step-label">Pay ₹97 to apply</p>
-                  <p className="step-detail">It&rsquo;s small on purpose, it tells us you&rsquo;re serious, and it&rsquo;s fully refunded if we&rsquo;re not the right fit.</p>
+
+                <div className="fstep" role="listitem">
+                  <span className="fstep-node" aria-hidden="true">02</span>
+                  <div className="fstep-card">
+                    <span className="fstep-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M2.5 10h19"/><path d="M6.5 14.5h3"/></svg>
+                    </span>
+                    <p className="fstep-label">Pay ₹97 to apply</p>
+                    <p className="fstep-detail">It&rsquo;s small on purpose, it tells us you&rsquo;re serious, and it&rsquo;s fully refunded if we&rsquo;re not the right fit.</p>
+                  </div>
                 </div>
-                <div className="step" role="listitem" data-accent="3">
-                  <div className="step-num" aria-hidden="true">03</div>
-                  <p className="step-label">Book your call</p>
-                  <p className="step-detail">If it looks like a fit, you book a call with our team. That&rsquo;s where we walk through the exact numbers and how your 7 days would run.</p>
+
+                <div className="fstep" role="listitem">
+                  <span className="fstep-node" aria-hidden="true">03</span>
+                  <div className="fstep-card">
+                    <span className="fstep-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.5 14l2.4 2.4 4.6-4.8"/></svg>
+                    </span>
+                    <p className="fstep-label">Book your call</p>
+                    <p className="fstep-detail">If it looks like a fit, you book a call with our team. That&rsquo;s where we walk through the exact numbers and how your 7 days would run.</p>
+                  </div>
                 </div>
-                <div className="step" role="listitem" data-accent="4">
-                  <div className="step-num" aria-hidden="true">04</div>
-                  <p className="step-label">Your Challenge begins</p>
-                  <p className="step-detail">If we&rsquo;re a match, your Done-For-You Challenge starts.</p>
+
+                <div className="fstep fstep--end" role="listitem">
+                  <span className="fstep-node" aria-hidden="true">04</span>
+                  <div className="fstep-card">
+                    <span className="fstep-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3c2.8 1.9 4.3 4.7 4.3 7.7 0 .8-.1 1.6-.3 2.3L12 16.5l-4-3.5c-.2-.7-.3-1.5-.3-2.3C7.7 7.7 9.2 4.9 12 3z"/><circle cx="12" cy="9.3" r="1.5"/><path d="M8.6 15.4l-1.8 3.8 3-1.1M15.4 15.4l1.8 3.8-3-1.1"/></svg>
+                    </span>
+                    <p className="fstep-label">Your Challenge begins</p>
+                    <p className="fstep-detail">If we&rsquo;re a match, your Done-For-You Challenge starts.</p>
+                  </div>
                 </div>
               </div>
 
@@ -911,14 +975,16 @@ export default function Page() {
                       <circle cx="12" cy="12" r="4"/>
                       <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/>
                     </svg>
-                    <span className="founder-ig-text">
-                      <span className="founder-ig-handle">@akshaypaliwal</span>
-                      <span className="founder-ig-meta">15K followers</span>
-                    </span>
+                    <span className="founder-ig-handle">@akshaypaliwal</span>
                   </a>
+                  <div className="founder-info">
+                    <p className="founder-cardline">
+                      <span className="founder-card-name">Akshay Paliwal</span>
+                      <span className="founder-card-role">Co-Founder &amp; CEO, TrainerGoesOnline</span>
+                    </p>
+                  </div>
                 </div>
                 <div className="founder-text">
-                  <p className="founder-name"><strong>Akshay Paliwal</strong>, Co-Founder &amp; CEO | TrainerGoesOnline</p>
                   <div className="founder-body">
                     <p>Most agency founders sell you the deal and then disappear. You never really see them again once the contract is signed. That&rsquo;s the exact thing that&rsquo;s burned a lot of good coaches.</p>
                     <p>Akshay runs this differently. He personally shoots the ad with you, on camera, because 7 years in the coaching space have taught him the ad works better when the person who understands the space is the one making it. When you do the Challenge, <span className="hl">the founder isn&rsquo;t a name on a contract</span>. He&rsquo;s the person making your campaign.</p>
@@ -990,15 +1056,24 @@ export default function Page() {
                SECTION 12 — Final CTA
                Calm, decisive closing block.
                ==================================================== */}
-          <section className="section section--dark" id="final-cta" aria-labelledby="final-cta-heading">
-            <div className="section-inner final-cta">
-              <h2 className="section-heading" id="final-cta-heading">
-                7&nbsp;days. Real leads. See it for yourself.
+          <section className="section section--dark finale" id="final-cta" aria-labelledby="final-cta-heading">
+            <span className="finale-grid" aria-hidden="true"></span>
+            <div className="section-inner finale-inner">
+              <span className="finale-eyebrow">The only step left</span>
+              <h2 className="finale-h2" id="final-cta-heading">
+                7&nbsp;days. Real leads. <span className="em">See it for yourself.</span>
               </h2>
-              <div className="final-cta-body">
-                <p>If ads have stopped working for you, or you&rsquo;ve never trusted them enough to start, this is the low-risk way to find out what&rsquo;s possible. The founder shoots your campaign with you himself, and you get <span className="hl">a full refund</span> if we don&rsquo;t deliver.</p>
-                <p>It&rsquo;s open to only a handful of coaches at a time, and it starts with a 2-minute application.</p>
+              <span className="finale-orn" aria-hidden="true">✦</span>
+              <div className="finale-body">
+                <p>You already have an offer that sells. The Challenge puts it in front of the right people for seven days, with Akshay building the ads on camera with you. If we don&rsquo;t deliver at least <span className="hl">seven qualified leads</span>, you get every rupee back.</p>
               </div>
+
+              <div className="finale-terms" role="list" aria-label="What's included">
+                <span role="listitem">Founder-built ads</span>
+                <span role="listitem">Pre-screened leads</span>
+                <span role="listitem">Refund if we miss</span>
+              </div>
+
               <div className="cta-wrap">
                 <a className="cta" href="#apply" role="button">
                   <span className="cta-label">Apply to test-drive the Challenge for 7&nbsp;days</span>
@@ -1006,8 +1081,25 @@ export default function Page() {
                     <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10h11M11 5.5L15.5 10 11 14.5"/></svg>
                   </span>
                 </a>
-                <p className="cta-microline">₹97 to apply, fully refunded if we&rsquo;re not the right fit.</p>
+                <p className="finale-guarantee">
+                  <span className="finale-seal" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>
+                  </span>
+                  ₹97 to apply, refunded in full if we&rsquo;re not the right fit
+                </p>
               </div>
+            </div>
+
+            <div className="colophon">
+              <span className="colophon-line">© 2026 Trainer Goes Online &middot; 7-Day Done-For-You Leads Challenge</span>
+              <span className="colophon-orn" aria-hidden="true">✦</span>
+              <nav className="colophon-nav" aria-label="Footer">
+                <a href="#apply">Apply</a>
+                <a href="#faq">FAQ</a>
+                <a href="https://instagram.com/akshaypaliwal" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+              </nav>
             </div>
           </section>
         </main>
